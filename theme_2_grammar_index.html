@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Theme 2: Classroom Life — Dilbilgisi Etkinliği (SCORM 1.2)</title>
+<style>
+  :root {
+    --bg: #F3F6FA;
+    --card: #FFFFFF;
+    --primary: #1D4E6E;
+    --primary-dark: #143952;
+    --primary-soft: #E6F0F6;
+    --accent: #2A85A8;
+    --text: #1E2D38;
+    --muted: #5A6D7C;
+    --border: #D7E2EC;
+    --ok: #1E7E5A;
+    --ok-bg: #E7F6EF;
+    --err: #C0392B;
+    --err-bg: #FDECEC;
+    --radius: 16px;
+    --shadow: 0 4px 14px rgba(29, 78, 110, 0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--primary); color: #fff;
+    padding: 12px 16px 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .topbar-row {
+    max-width: 760px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand h1 { margin: 0; font-size: 1.04rem; font-weight: 700; }
+  .brand span { display: block; font-size: 0.78rem; opacity: 0.86; }
+  .score-pill {
+    background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+  }
+  .progress-wrap { max-width: 760px; margin: 8px auto 0; }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem; opacity: 0.92; margin-bottom: 4px;
+  }
+  .progress-track {
+    width: 100%; height: 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.22); overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #6EE7B7, #34D399);
+    border-radius: 999px; transition: width 0.35s ease;
+  }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 14px 12px 32px; }
+
+  .tabs {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    appearance: none; border: 1.5px solid var(--border);
+    background: var(--card); color: var(--text);
+    border-radius: 14px; padding: 11px 8px;
+    font-size: 0.88rem; font-weight: 700; cursor: pointer; text-align: center;
+    min-height: 54px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03); transition: all 0.2s ease;
+  }
+  .tab-btn .ico { font-size: 1.15rem; line-height: 1; }
+  .tab-btn.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(29, 78, 110, 0.25);
+  }
+  .tab-btn:active { transform: scale(0.97); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .section-title { margin: 0 0 6px; font-size: 1.05rem; color: var(--primary); }
+  .section-sub { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); }
+
+  .btn {
+    appearance: none; border: none; border-radius: 14px;
+    min-height: 48px; padding: 10px 14px; font-size: 0.92rem; font-weight: 700;
+    cursor: pointer; transition: transform 0.12s, background 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-ok-outline { background: var(--ok-bg); color: var(--ok); border: 1.5px solid #A8DFC4; }
+  .btn-full { width: 100%; }
+
+  /* Grammar Accordion */
+  .acc-item {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .acc-head {
+    width: 100%; text-align: left; background: #fff; border: none;
+    padding: 15px 16px; min-height: 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; font-size: 0.98rem; font-weight: 800; color: var(--primary);
+  }
+  .acc-head .chev { font-size: 1.1rem; transition: transform 0.25s ease; color: var(--accent); }
+  .acc-item.open .acc-head { background: var(--primary-soft); }
+  .acc-item.open .acc-head .chev { transform: rotate(180deg); }
+  .acc-body { display: none; padding: 14px 16px 16px; border-top: 1px solid var(--border); }
+  .acc-item.open .acc-body { display: block; }
+  .g-block {
+    margin-bottom: 10px; padding: 10px 12px; border-radius: 12px;
+    background: #F7FAFC; border: 1px solid #E2ECF3; font-size: 0.9rem;
+  }
+  .g-block h4 {
+    margin: 0 0 5px; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .g-block p { margin: 4px 0; }
+  .g-warn { background: var(--err-bg); border-color: #F5C6C2; }
+  .g-warn h4 { color: var(--err); }
+  .bad { color: var(--err); font-weight: 700; }
+  .good { color: var(--ok); font-weight: 700; }
+
+  /* Quiz */
+  .quiz-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px; font-size: 0.84rem; font-weight: 700; color: var(--muted);
+  }
+  .q-type-tag {
+    background: var(--primary-soft); color: var(--primary);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+  }
+  .q-bar { height: 6px; background: #E3ECF3; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .q-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+  .q-prompt { font-size: 1.06rem; font-weight: 700; color: var(--text); margin: 0 0 14px; line-height: 1.5; }
+  .q-blank {
+    display: inline-block; min-width: 80px; padding: 0 8px;
+    border-bottom: 2.5px dashed var(--primary); color: var(--primary); font-weight: 800; text-align: center;
+  }
+  .opt-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt-btn {
+    width: 100%; min-height: 52px; padding: 12px 14px;
+    border-radius: 14px; border: 2px solid var(--border);
+    background: #fff; color: var(--text); font-size: 0.95rem; font-weight: 700; text-align: left;
+    cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; gap: 10px;
+  }
+  .opt-btn .opt-key {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    background: var(--primary-soft); color: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #F8FBFD; }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .opt-btn.correct .opt-key { background: var(--ok); color: #fff; }
+  .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+  .opt-btn.wrong .opt-key { background: var(--err); color: #fff; }
+  .opt-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+    font-size: 0.9rem; font-weight: 600; display: none;
+  }
+  .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+  .feedback-box.ok { background: var(--ok-bg); color: var(--ok); border: 1.5px solid #A8DFC4; }
+  .feedback-box.err { background: var(--err-bg); color: var(--err); border: 1.5px solid #F5C6C2; }
+  .feedback-box .fb-exp { display: block; margin-top: 4px; color: var(--text); font-weight: 500; }
+
+  .result-box { text-align: center; padding: 18px 12px; }
+  .result-score { font-size: 2.5rem; font-weight: 900; color: var(--primary); margin: 8px 0 4px; }
+  .result-pct { font-size: 1rem; font-weight: 700; color: var(--ok); margin-bottom: 10px; }
+  .scorm-pill {
+    display: inline-block; margin-bottom: 10px; padding: 5px 12px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary); font-size: 0.78rem; font-weight: 700;
+  }
+  .review-list { text-align: left; margin: 14px 0; padding: 0; list-style: none; }
+  .review-list li {
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 8px; font-size: 0.86rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <h1>Theme 2: Classroom Life — Dilbilgisi</h1>
+      <span>9. Sınıf İngilizce • EBA SCORM 1.2 Etkinliği</span>
+    </div>
+    <div class="score-pill" id="topScorePill">⭐ 0 / 100</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span>Genel İlerleme</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="grammar" role="tab" aria-selected="true">
+      <span class="ico">📘</span><span>Dilbilgisi Özeti</span>
+    </button>
+    <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+      <span class="ico">📝</span><span>Dilbilgisi Testi (12)</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: GRAMMAR SUMMARY ACCORDION -->
+  <section id="panel-grammar" class="panel active">
+    <div class="card" style="padding-bottom:10px;">
+      <h2 class="section-title">Hızlı Dilbilgisi Özeti (A1)</h2>
+      <p class="section-sub">Konu başlıklarına dokunarak kısa formülleri ve sık yapılan hataları incele, sonra teste geç.</p>
+    </div>
+
+    <div class="acc-item open">
+      <button class="acc-head" type="button">
+        <span>1. The Simple Present Tense (Geniş Zaman)</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="g-block">
+          <h4>Ne İşe Yarar?</h4>
+          <p>Her gün yaptığımız günlük rutinleri, ders çalışma alışkanlıklarını ve tekrar eden etkinlikleri anlatır.</p>
+        </div>
+        <div class="g-block">
+          <h4>Formül / Kalıp</h4>
+          <p><strong>Olumlu:</strong> I / You / We / They + Fiil &nbsp;|&nbsp; He / She / It + Fiil + <strong>-s / -es</strong></p>
+          <p><strong>Olumsuz:</strong> I / You / We / They + <strong>don't</strong> + Fiil &nbsp;|&nbsp; He / She / It + <strong>doesn't</strong> + Fiil</p>
+          <p><strong>Soru:</strong> <strong>Do</strong> + I / you / we / they + Fiil? &nbsp;|&nbsp; <strong>Does</strong> + he / she / it + Fiil?</p>
+        </div>
+        <div class="g-block">
+          <h4>Günlük Hayattan Örnekler</h4>
+          <p>• I <strong>wake up</strong> at 7 a.m. &nbsp;/&nbsp; She <strong>attends</strong> classes at 9 a.m.</p>
+          <p>• We <strong>don't watch</strong> TV on weekdays. &nbsp;/&nbsp; He <strong>doesn't take</strong> the bus.</p>
+          <p>• <strong>Do</strong> you <strong>take</strong> notes in class? &nbsp;/&nbsp; <strong>Does</strong> Jacob <strong>make</strong> his bed?</p>
+        </div>
+        <div class="g-block g-warn">
+          <h4>⚠ Dikkat! (Sık Yapılan Hata)</h4>
+          <p><span class="bad">❌ Yanlış:</span> She doesn't <u>likes</u> shopping. / Does he <u>has</u> a break?</p>
+          <p><span class="good">✅ Doğru:</span> She doesn't <strong>like</strong> shopping. / Does he <strong>have</strong> a break? <em>(doesn't ve Does varken fiil yalın kalır!)</em></p>
+        </div>
+        <button class="btn btn-ok-outline btn-full g-done-btn" data-gid="g1">✅ Bu Konuyu Anladım</button>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-head" type="button">
+        <span>2. Sıklık Zarfları &amp; Zaman İfadeleri</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="g-block">
+          <h4>Ne İşe Yarar?</h4>
+          <p>Bir rutini ne sıklıkla (<strong>always %100 → never %0</strong>) veya ne zaman yaptığımızı belirtir.</p>
+        </div>
+        <div class="g-block">
+          <h4>Formül / Kalıp</h4>
+          <p><strong>Olumlu:</strong> Özne + <strong>Sıklık Zarfı</strong> (always, usually, often, sometimes, rarely, never) + Fiil</p>
+          <p><strong>Olumsuz:</strong> Özne + don't / doesn't + usually / always + Fiil <em>('never' tek başına olumsuzdur)</em></p>
+          <p><strong>Soru:</strong> <strong>How often</strong> + do / does + Özne + Fiil? &nbsp;|&nbsp; <em>every day / at weekends</em> cümle SONUNDA yer alır.</p>
+        </div>
+        <div class="g-block">
+          <h4>Günlük Hayattan Örnekler</h4>
+          <p>• James <strong>always</strong> arrives on time. &nbsp;/&nbsp; We study English <strong>every day</strong>.</p>
+          <p>• I <strong>don't usually</strong> go out on weekdays. &nbsp;/&nbsp; My mother <strong>never</strong> skips breakfast.</p>
+          <p>• <strong>How often</strong> do you plan your studies? &nbsp;/&nbsp; Do you swim <strong>at weekends</strong>?</p>
+        </div>
+        <div class="g-block g-warn">
+          <h4>⚠ Dikkat! (Sık Yapılan Hata)</h4>
+          <p><span class="bad">❌ Yanlış:</span> We <u>begin always</u> the day with music. / She <u>doesn't never</u> watch TV.</p>
+          <p><span class="good">✅ Doğru:</span> We <strong>always begin</strong> the day with music. / She <strong>never watches</strong> TV.</p>
+        </div>
+        <button class="btn btn-ok-outline btn-full g-done-btn" data-gid="g2">✅ Bu Konuyu Anladım</button>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-head" type="button">
+        <span>3. Durum Zarfları (Adverbs of Manner: -ly)</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="g-block">
+          <h4>Ne İşe Yarar?</h4>
+          <p>Bir eylemi <strong>NASIL</strong> yaptığımızı (yavaşça, hızlıca, dikkatlice, düzenli şekilde) anlatır.</p>
+        </div>
+        <div class="g-block">
+          <h4>Formül / Kalıp</h4>
+          <p><strong>Olumlu:</strong> Özne + Fiil (+ Nesne) + <strong>Durum Zarfı</strong> (slowly, quickly, carefully, neatly)</p>
+          <p><strong>Olumsuz:</strong> Özne + don't / doesn't + Fiil (+ Nesne) + Durum Zarfı</p>
+          <p><strong>Soru:</strong> <strong>How</strong> + do / does + Özne + Fiil? &nbsp;|&nbsp; Do/Does + Özne + Fiil + Durum Zarfı?</p>
+        </div>
+        <div class="g-block">
+          <h4>Günlük Hayattan Örnekler</h4>
+          <p>• Pam makes her bed <strong>carefully</strong>. &nbsp;/&nbsp; We eat breakfast <strong>quickly</strong>.</p>
+          <p>• He <strong>doesn't</strong> read aloud <strong>slowly</strong>. &nbsp;/&nbsp; I <strong>don't</strong> write notes <strong>neatly</strong>.</p>
+          <p>• <strong>How</strong> does Akio make his bed? &nbsp;/&nbsp; Do you read books <strong>silently</strong>?</p>
+        </div>
+        <div class="g-block g-warn">
+          <h4>⚠ Dikkat! (Sık Yapılan Hata)</h4>
+          <p><span class="bad">❌ Yanlış:</span> She makes her bed <u>careful</u>. / He speaks very <u>quick</u>.</p>
+          <p><span class="good">✅ Doğru:</span> She makes her bed <strong>carefully</strong>. / He speaks very <strong>quickly</strong>. <em>(Fiili anlatırken -ly kullanılır!)</em></p>
+        </div>
+        <button class="btn btn-ok-outline btn-full g-done-btn" data-gid="g3">✅ Bu Konuyu Anladım</button>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full" id="goToQuizBtn" style="margin-top:4px;">📝 Dilbilgisi Testine Başla ➡</button>
+  </section>
+
+  <!-- TAB 2: GRAMMAR MINI TEST (12 QUESTIONS) -->
+  <section id="panel-quiz" class="panel">
+    <div class="card">
+      <div id="quizPlayArea">
+        <div class="quiz-meta">
+          <span class="q-type-tag" id="qTypeTag">Çoktan Seçmeli</span>
+          <span id="qCounter">Soru 1 / 12</span>
+        </div>
+        <div class="q-bar"><div class="q-bar-fill" id="qBarFill"></div></div>
+        <p class="q-prompt" id="qPrompt"></p>
+        <div id="qOptions"></div>
+        <div class="feedback-box" id="qFeedback"></div>
+        <button class="btn btn-primary btn-full" id="qNextBtn" style="margin-top:14px;display:none;">Sonraki Soru ➡</button>
+      </div>
+
+      <div id="quizResultArea" class="result-box" style="display:none;">
+        <div style="font-size:2.4rem;" id="resEmoji">🎉</div>
+        <h2 class="section-title" style="font-size:1.3rem;">Dilbilgisi Testi Tamamlandı!</h2>
+        <div class="result-score" id="resScore">0 / 12</div>
+        <div class="result-pct" id="resPct">0 Puan (%0)</div>
+        <div class="scorm-pill" id="scormStatusBadge">Bağımsız Mod</div>
+        <p class="section-sub" id="resMsg"></p>
+        <ul class="review-list" id="resReview"></ul>
+        <button class="btn btn-primary btn-full" id="quizRetryBtn">🔄 Tekrar Dene</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // === LIGHTWEIGHT SCORM 1.2 API CONNECTOR (Safe Fallback Outside LMS) ===
+  const SCORM = (function(){
+    let api = null;
+    let initialized = false;
+    let finished = false;
+
+    function scanWindow(win) {
+      let attempts = 0;
+      while (win && !win.API && attempts < 10) {
+        if (win.parent && win.parent !== win) { win = win.parent; }
+        else { break; }
+        attempts++;
+      }
+      return (win && win.API) ? win.API : null;
+    }
+
+    function findAPI() {
+      try {
+        let found = scanWindow(window);
+        if (!found && window.opener) { found = scanWindow(window.opener); }
+        return found;
+      } catch (e) { return null; }
+    }
+
+    function init() {
+      try {
+        api = findAPI();
+        if (api && !initialized) {
+          const ok = api.LMSInitialize("");
+          if (ok === "true" || ok === true) {
+            initialized = true;
+            finished = false;
+            api.LMSSetValue("cmi.core.score.min", "0");
+            api.LMSSetValue("cmi.core.score.max", "100");
+            const cur = api.LMSGetValue("cmi.core.lesson_status");
+            if (!cur || cur === "not attempted" || cur === "") {
+              api.LMSSetValue("cmi.core.lesson_status", "incomplete");
+            }
+            api.LMSCommit("");
+          }
+        }
+      } catch (e) { initialized = false; }
+      return initialized;
+    }
+
+    function reportAndFinish(score100) {
+      const clamped = Math.max(0, Math.min(100, Math.round(score100)));
+      const status = clamped >= 50 ? "passed" : "completed";
+      try {
+        if (!api) api = findAPI();
+        if (api && (!initialized || finished)) {
+          const ok = api.LMSInitialize("");
+          if (ok === "true" || ok === true) { initialized = true; finished = false; }
+        }
+        if (api && initialized && !finished) {
+          api.LMSSetValue("cmi.core.score.min", "0");
+          api.LMSSetValue("cmi.core.score.max", "100");
+          api.LMSSetValue("cmi.core.score.raw", String(clamped));
+          api.LMSSetValue("cmi.core.lesson_status", status);
+          api.LMSCommit("");
+          api.LMSFinish("");
+          finished = true;
+          return { connected: true, status: status, score: clamped };
+        }
+      } catch (e) {}
+      return { connected: false, status: status, score: clamped };
+    }
+
+    function safeExit() {
+      try {
+        if (api && initialized && !finished) {
+          api.LMSCommit("");
+          api.LMSFinish("");
+          finished = true;
+        }
+      } catch (e) {}
+    }
+
+    return { init: init, reportAndFinish: reportAndFinish, safeExit: safeExit };
+  })();
+
+  SCORM.init();
+  window.addEventListener("beforeunload", SCORM.safeExit);
+  window.addEventListener("pagehide", SCORM.safeExit);
+
+  // === 12 GRAMMAR-ONLY QUESTIONS (4 MC + 4 Fill-in-Blank + 4 True/False) ===
+  const QUIZ_QUESTIONS = [
+    // Multiple Choice (4)
+    {
+      type: "Çoktan Seçmeli",
+      prompt: "Every morning, Pam _______ her bed carefully before she starts her day.",
+      options: ["makes", "make", "making", "do"],
+      answer: 0,
+      exp: "Özne 'Pam' (She) olduğu için Simple Present Tense olumlu cümlede fiil -s takısı alır: makes."
+    },
+    {
+      type: "Çoktan Seçmeli",
+      prompt: "James's father _______ join the family for breakfast because he leaves early.",
+      options: ["don't", "isn't", "doesn't", "aren't"],
+      answer: 2,
+      exp: "He / She / It özneleriyle Geniş Zaman olumsuz cümlelerde 'doesn't + yalın fiil' kullanılır."
+    },
+    {
+      type: "Çoktan Seçmeli",
+      prompt: "A: _______ does Akio wake up on weekdays?  B: At 6 a.m.",
+      options: ["Where", "Who", "What time", "How many"],
+      answer: 2,
+      exp: "Saat sormak için 'What time + does + özne + yalın fiil?' kalıbı kullanılır."
+    },
+    {
+      type: "Çoktan Seçmeli",
+      prompt: "Lilja _______ a shower every morning and puts on casual clothes.",
+      options: ["take", "taking", "takes", "doesn't takes"],
+      answer: 2,
+      exp: "Özne 'Lilja' (She) olduğu için fiil -s takısı alır: takes."
+    },
+
+    // Fill in the Blanks (4)
+    {
+      type: "Boşluk Doldurma",
+      prompt: "Aybek sometimes reads a book [BLANK] during the school break.",
+      options: ["silently", "silent", "slower", "quick"],
+      answer: 0,
+      exp: "Fiili (read) nasıl yaptığımızı anlatmak için -ly ekli durum zarfı kullanılır: silently (sessizce)."
+    },
+    {
+      type: "Boşluk Doldurma",
+      prompt: "Sundays are very quiet; we [BLANK] go out and usually stay at home.",
+      options: ["always", "rarely", "every day", "neatly"],
+      answer: 1,
+      exp: "Ana fiilden (go) önce gelen sıklık zarfı 'rarely' (nadiren) anlamca ve yer bakımından doğrudur."
+    },
+    {
+      type: "Boşluk Doldurma",
+      prompt: "A: [BLANK] you walk to school every morning?  B: Yes, I do.",
+      options: ["Does", "Are", "Do", "Is"],
+      answer: 2,
+      exp: "Geniş Zaman sorularında 'I / you / we / they' özneleriyle 'Do' yardımcı fiili kullanılır."
+    },
+    {
+      type: "Boşluk Doldurma",
+      prompt: "Akio always makes his bed [BLANK] before leaving for school.",
+      options: ["neat", "neatly", "never", "every day"],
+      answer: 1,
+      exp: "Fiili (make) nitelemek için sıfat (neat) değil durum zarfı (neatly = düzenli şekilde) kullanılır."
+    },
+
+    // True / False (4)
+    {
+      type: "Doğru / Yanlış",
+      prompt: "\"She doesn't likes going to the store.\" cümlesi dilbilgisi açısından DOĞRUDUR.",
+      options: ["Doğru (True)", "Yanlış (False)"],
+      answer: 1,
+      exp: "Yanlış! 'doesn't' varken fiil -s takısı almaz. Doğrusu: 'She doesn't like going to the store.'"
+    },
+    {
+      type: "Doğru / Yanlış",
+      prompt: "\"We always begin the day with music.\" cümlesinde sıklık zarfı (always) doğru yerdedir.",
+      options: ["Doğru (True)", "Yanlış (False)"],
+      answer: 0,
+      exp: "Doğru! Sıklık zarfları (always, usually, often, never) ana fiilden (begin) ÖNCE gelir."
+    },
+    {
+      type: "Doğru / Yanlış",
+      prompt: "\"Does he has a best friend like Lily?\" cümlesi dilbilgisi açısından DOĞRUDUR.",
+      options: ["Doğru (True)", "Yanlış (False)"],
+      answer: 1,
+      exp: "Yanlış! 'Does' ile kurulan soruda fiil yalın kalır: 'Does he have a best friend like Lily?'"
+    },
+    {
+      type: "Doğru / Yanlış",
+      prompt: "\"My mother never skips breakfast.\" cümlesinde 'never' ile 'doesn't' birlikte kullanılmaması DOĞRUDUR.",
+      options: ["Doğru (True)", "Yanlış (False)"],
+      answer: 0,
+      exp: "Doğru! 'never' kendi başına olumsuz anlam taşır; bu yüzden olumlu fiil (skips) ile kullanılır."
+    }
+  ];
+
+  const state = {
+    grammarDone: new Set(),
+    quizAnswered: 0,
+    quizScore: 0
+  };
+
+  function updateGlobalProgress() {
+    const grPart = (state.grammarDone.size / 3) * 30;
+    const qzPart = (state.quizAnswered / QUIZ_QUESTIONS.length) * 70;
+    const pct = Math.round(grPart + qzPart);
+    const quiz100 = Math.round((state.quizScore / QUIZ_QUESTIONS.length) * 100);
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressPct").textContent = pct + "%";
+    document.getElementById("topScorePill").textContent = "⭐ " + quiz100 + " / 100";
+  }
+
+  // Tabs
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  function switchTab(target) {
+    tabBtns.forEach(b => {
+      const isAct = b.dataset.tab === target;
+      b.classList.toggle("active", isAct);
+      b.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+    document.querySelectorAll(".panel").forEach(p => {
+      p.classList.toggle("active", p.id === "panel-" + target);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+  document.getElementById("goToQuizBtn").addEventListener("click", () => switchTab("quiz"));
+
+  // Grammar Accordion
+  document.querySelectorAll(".acc-head").forEach(head => {
+    head.addEventListener("click", () => head.parentElement.classList.toggle("open"));
+  });
+  document.querySelectorAll(".g-done-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const gid = btn.dataset.gid;
+      if (state.grammarDone.has(gid)) {
+        state.grammarDone.delete(gid);
+        btn.className = "btn btn-ok-outline btn-full g-done-btn";
+        btn.textContent = "✅ Bu Konuyu Anladım";
+      } else {
+        state.grammarDone.add(gid);
+        btn.className = "btn btn-ok btn-full g-done-btn";
+        btn.textContent = "🎉 Tamamlandı!";
+      }
+      updateGlobalProgress();
+    });
+  });
+
+  // Mini Test
+  let qIdx = 0, qCorrect = 0, qLocked = false, qHistory = [];
+  function startQuiz() {
+    qIdx = 0; qCorrect = 0; qLocked = false; qHistory = [];
+    state.quizAnswered = 0; state.quizScore = 0;
+    document.getElementById("quizPlayArea").style.display = "block";
+    document.getElementById("quizResultArea").style.display = "none";
+    updateGlobalProgress();
+    renderQuestion();
+  }
+  function renderQuestion() {
+    qLocked = false;
+    const q = QUIZ_QUESTIONS[qIdx];
+    document.getElementById("qTypeTag").textContent = q.type;
+    document.getElementById("qCounter").textContent = "Soru " + (qIdx + 1) + " / " + QUIZ_QUESTIONS.length;
+    document.getElementById("qBarFill").style.width = ((qIdx / QUIZ_QUESTIONS.length) * 100) + "%";
+    const promptEl = document.getElementById("qPrompt");
+    if (q.prompt.indexOf("[BLANK]") !== -1) {
+      promptEl.innerHTML = q.prompt.replace("[BLANK]", '<span class="q-blank" id="blankSlot">_______</span>');
+    } else { promptEl.textContent = q.prompt; }
+    const optsEl = document.getElementById("qOptions");
+    optsEl.innerHTML = "";
+    const isGrid = q.type === "Boşluk Doldurma" || q.type === "Doğru / Yanlış";
+    optsEl.className = isGrid ? "opt-grid-2" : "opt-list";
+    const keys = ["A", "B", "C", "D"];
+    q.options.forEach((optText, i) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn"; btn.type = "button";
+      const kSpan = document.createElement("span");
+      kSpan.className = "opt-key";
+      kSpan.textContent = q.type === "Doğru / Yanlış" ? (i === 0 ? "T" : "F") : keys[i];
+      const tSpan = document.createElement("span");
+      tSpan.textContent = optText;
+      btn.appendChild(kSpan); btn.appendChild(tSpan);
+      btn.addEventListener("click", () => answerQuestion(i, btn));
+      optsEl.appendChild(btn);
+    });
+    const fb = document.getElementById("qFeedback");
+    fb.className = "feedback-box"; fb.innerHTML = "";
+    document.getElementById("qNextBtn").style.display = "none";
+  }
+  function answerQuestion(chosenIdx, chosenBtn) {
+    if (qLocked) return;
+    qLocked = true;
+    const q = QUIZ_QUESTIONS[qIdx];
+    const allBtns = document.querySelectorAll("#qOptions .opt-btn");
+    allBtns.forEach(b => b.disabled = true);
+    const blankSlot = document.getElementById("blankSlot");
+    if (blankSlot) blankSlot.textContent = q.options[q.answer];
+    const isOk = chosenIdx === q.answer;
+    const fb = document.getElementById("qFeedback");
+    if (isOk) {
+      qCorrect++;
+      chosenBtn.classList.add("correct");
+      fb.className = "feedback-box show ok";
+      fb.innerHTML = "✅ Doğru! Kuralı harika uyguladın.<span class='fb-exp'>" + q.exp + "</span>";
+    } else {
+      chosenBtn.classList.add("wrong");
+      allBtns[q.answer].classList.add("correct");
+      fb.className = "feedback-box show err";
+      fb.innerHTML = "❌ Yanlış! Doğru cevap: <strong>" + q.options[q.answer] + "</strong><span class='fb-exp'>" + q.exp + "</span>";
+    }
+    qHistory.push({ prompt: q.prompt.replace("[BLANK]", "____"), ok: isOk, correct: q.options[q.answer], exp: q.exp });
+    state.quizAnswered = qIdx + 1;
+    state.quizScore = qCorrect;
+    updateGlobalProgress();
+    const nextBtn = document.getElementById("qNextBtn");
+    nextBtn.textContent = (qIdx === QUIZ_QUESTIONS.length - 1) ? "Testi Bitir ve Puanı Gönder 🏁" : "Sonraki Soru ➡";
+    nextBtn.style.display = "inline-flex";
+  }
+  document.getElementById("qNextBtn").addEventListener("click", () => {
+    if (qIdx < QUIZ_QUESTIONS.length - 1) { qIdx++; renderQuestion(); }
+    else { showQuizResults(); }
+  });
+  function showQuizResults() {
+    document.getElementById("quizPlayArea").style.display = "none";
+    document.getElementById("quizResultArea").style.display = "block";
+    document.getElementById("qBarFill").style.width = "100%";
+    const total = QUIZ_QUESTIONS.length;
+    const pct = Math.round((qCorrect / total) * 100);
+    const scormRes = SCORM.reportAndFinish(pct);
+
+    document.getElementById("resScore").textContent = qCorrect + " / " + total;
+    document.getElementById("resPct").textContent = pct + " / 100 Puan (" + (pct >= 50 ? "Başarılı" : "Tamamlandı") + ")";
+    document.getElementById("scormStatusBadge").textContent = scormRes.connected
+      ? "📡 SCORM 1.2: Puan (" + scormRes.score + ") ve durum (" + scormRes.status + ") EBA'ya kaydedildi"
+      : "💻 Bağımsız Tarayıcı Modu (LMS dışı — Puan: " + scormRes.score + "/100)";
+
+    let emoji = "🎉", msg = "Mükemmel! Simple Present Tense, sıklık zarfları ve durum zarflarını çok iyi kavramışsın.";
+    if (pct < 50) { emoji = "💪"; msg = "İyi bir başlangıç! Dilbilgisi Özeti sekmesindeki kısa kurallara göz atıp tekrar dene."; }
+    else if (pct < 80) { emoji = "👏"; msg = "Çok iyi gidiyorsun! Aşağıdaki hatalı sorulara göz atarak %100'e ulaşabilirsin."; }
+    document.getElementById("resEmoji").textContent = emoji;
+    document.getElementById("resMsg").textContent = msg;
+
+    const revEl = document.getElementById("resReview");
+    revEl.innerHTML = "";
+    const wrongOnes = qHistory.filter(h => !h.ok);
+    if (!wrongOnes.length) {
+      const li = document.createElement("li");
+      li.style.background = "#E7F6EF"; li.style.borderColor = "#A8DFC4";
+      li.innerHTML = "🌟 <strong>Hiç yanlışın yok!</strong> Tüm dilbilgisi sorularını doğru yanıtladın.";
+      revEl.appendChild(li);
+    } else {
+      wrongOnes.forEach(h => {
+        const li = document.createElement("li");
+        li.innerHTML = "<strong>Soru:</strong> " + h.prompt + "<br><span style='color:#1E7E5A;font-weight:700;'>Doğru: " + h.correct + "</span> — " + h.exp;
+        revEl.appendChild(li);
+      });
+    }
+  }
+  document.getElementById("quizRetryBtn").addEventListener("click", startQuiz);
+
+  startQuiz();
+})();
+</script>
+</body>
+</html>
