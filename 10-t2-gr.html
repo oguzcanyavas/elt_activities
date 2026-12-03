@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>10. Sınıf Theme 2: Classroom Life &amp; Learning — Dilbilgisi Etkinliği</title>
+<style>
+  :root {
+    --bg: #F3F6FA;
+    --card: #FFFFFF;
+    --primary: #1D4E6E;
+    --primary-dark: #143952;
+    --primary-soft: #E6F0F6;
+    --accent: #2A85A8;
+    --text: #1E2D38;
+    --muted: #5A6D7C;
+    --border: #D7E2EC;
+    --ok: #1E7E5A;
+    --ok-bg: #E7F6EF;
+    --err: #C0392B;
+    --err-bg: #FDECEC;
+    --tip: #8A5300;
+    --tip-bg: #FFF8E6;
+    --tip-bd: #F5D793;
+    --radius: 16px;
+    --shadow: 0 4px 14px rgba(29, 78, 110, 0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--primary); color: #fff;
+    padding: 12px 16px 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .topbar-row {
+    max-width: 820px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand h1 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .brand span { display: block; font-size: 0.78rem; opacity: 0.86; }
+  .score-pill {
+    background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+  }
+  .progress-wrap { max-width: 820px; margin: 8px auto 0; }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem; opacity: 0.92; margin-bottom: 4px;
+  }
+  .progress-track {
+    width: 100%; height: 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.22); overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #6EE7B7, #34D399);
+    border-radius: 999px; transition: width 0.35s ease;
+  }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 14px 12px 36px; }
+
+  .tabs {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    appearance: none; border: 1.5px solid var(--border);
+    background: var(--card); color: var(--text);
+    border-radius: 14px; padding: 11px 8px;
+    font-size: 0.9rem; font-weight: 700; cursor: pointer; text-align: center;
+    min-height: 54px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03); transition: all 0.2s ease;
+  }
+  .tab-btn .ico { font-size: 1.15rem; line-height: 1; }
+  .tab-btn.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(29, 78, 110, 0.25);
+  }
+  .tab-btn:active { transform: scale(0.97); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .section-title { margin: 0 0 6px; font-size: 1.06rem; color: var(--primary); }
+  .section-sub { margin: 0 0 10px; font-size: 0.87rem; color: var(--muted); }
+
+  .btn {
+    appearance: none; border: none; border-radius: 14px;
+    min-height: 48px; padding: 10px 14px; font-size: 0.92rem; font-weight: 700;
+    cursor: pointer; transition: transform 0.12s, background 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-ok-outline { background: var(--ok-bg); color: var(--ok); border: 1.5px solid #A8DFC4; }
+  .btn-full { width: 100%; }
+
+  /* Accordion */
+  .acc-item {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .acc-head {
+    width: 100%; text-align: left; background: #fff; border: none;
+    padding: 15px 16px; min-height: 58px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; font-size: 1rem; font-weight: 800; color: var(--primary);
+  }
+  .acc-head .chev { font-size: 1.1rem; transition: transform 0.25s ease; color: var(--accent); flex-shrink: 0; }
+  .acc-item.open .acc-head { background: var(--primary-soft); }
+  .acc-item.open .acc-head .chev { transform: rotate(180deg); }
+  .acc-body { display: none; padding: 14px 14px 16px; border-top: 1px solid var(--border); }
+  .acc-item.open .acc-body { display: block; }
+
+  .g-block {
+    margin-bottom: 12px; padding: 12px 14px; border-radius: 12px;
+    background: #F7FAFC; border: 1px solid #E2ECF3; font-size: 0.91rem;
+  }
+  .g-block h4 {
+    margin: 0 0 6px; font-size: 0.84rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .g-block p { margin: 4px 0; }
+
+  /* Responsive Horizontally Scrollable Grammar Tables */
+  .tbl-hint {
+    font-size: 0.76rem; color: var(--muted); margin: 0 0 6px; font-weight: 600;
+  }
+  .tbl-wrap {
+    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px;
+    background: #fff;
+  }
+  table.g-table {
+    width: 100%; min-width: 600px; border-collapse: collapse; font-size: 0.85rem;
+  }
+  table.g-table th {
+    background: var(--primary); color: #fff; text-align: left;
+    padding: 9px 10px; font-weight: 700; font-size: 0.82rem;
+  }
+  table.g-table td {
+    padding: 9px 10px; border-top: 1px solid #E3ECF3; vertical-align: top;
+  }
+  table.g-table tbody tr:nth-child(even) { background: #F5F9FC; }
+  table.g-table tbody tr.row-short { background: #EBF6F0; }
+  table.g-table td:first-child { font-weight: 800; color: var(--primary); white-space: nowrap; }
+  .hl { color: var(--primary); font-weight: 800; }
+
+  /* Tip & Warning Boxes */
+  .g-tip {
+    background: var(--tip-bg); border: 1.5px solid var(--tip-bd);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 0.9rem;
+  }
+  .g-tip h4 { margin: 0 0 5px; font-size: 0.86rem; color: var(--tip); }
+  .g-warn {
+    background: var(--err-bg); border: 1.5px solid #F5C6C2;
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 0.89rem;
+  }
+  .g-warn h4 { margin: 0 0 6px; font-size: 0.86rem; color: var(--err); }
+  .g-warn p { margin: 5px 0; }
+  .bad { color: var(--err); font-weight: 800; }
+  .good { color: var(--ok); font-weight: 800; }
+
+  /* Quiz */
+  .quiz-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px; font-size: 0.84rem; font-weight: 700; color: var(--muted);
+  }
+  .q-type-tag {
+    background: var(--primary-soft); color: var(--primary);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+  }
+  .q-bar { height: 6px; background: #E3ECF3; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .q-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+  .q-prompt { font-size: 1.06rem; font-weight: 700; color: var(--text); margin: 0 0 14px; line-height: 1.5; }
+  .q-blank {
+    display: inline-block; min-width: 80px; padding: 0 8px;
+    border-bottom: 2.5px dashed var(--primary); color: var(--primary); font-weight: 800; text-align: center;
+  }
+  .opt-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt-btn {
+    width: 100%; min-height: 52px; padding: 12px 14px;
+    border-radius: 14px; border: 2px solid var(--border);
+    background: #fff; color: var(--text); font-size: 0.95rem; font-weight: 700; text-align: left;
+    cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; gap: 10px;
+  }
+  .opt-btn .opt-key {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    background: var(--primary-soft); color: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #F8FBFD; }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .opt-btn.correct .opt-key { background: var(--ok); color: #fff; }
+  .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+  .opt-btn.wrong .opt-key { background: var(--err); color: #fff; }
+  .opt-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+    font-size: 0.9rem; font-weight: 600; display: none;
+  }
+  .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+  .feedback-box.ok { background: var(--ok-bg); color: var(--ok); border: 1.5px solid #A8DFC4; }
+  .feedback-box.err { background: var(--err-bg); color: var(--err); border: 1.5px solid #F5C6C2; }
+  .feedback-box .fb-exp { display: block; margin-top: 4px; color: var(--text); font-weight: 500; }
+
+  .result-box { text-align: center; padding: 18px 12px; }
+  .result-score { font-size: 2.5rem; font-weight: 900; color: var(--primary); margin: 8px 0 4px; }
+  .result-pct { font-size: 1rem; font-weight: 700; color: var(--ok); margin-bottom: 10px; }
+  .review-list { text-align: left; margin: 14px 0; padding: 0; list-style: none; }
+  .review-list li {
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 8px; font-size: 0.86rem;
+  }
+  /* Visual Timelines & Scales */
+  .viz-box {
+    background: #EFF6FB; border: 1.5px solid #C6DDEC; border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .viz-title {
+    font-size: 0.82rem; font-weight: 800; color: var(--primary);
+    text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 10px;
+  }
+  .timeline, .scale-line {
+    position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 8px; padding-top: 6px; overflow-x: auto;
+  }
+  .timeline::before, .scale-line::before {
+    content: ""; position: absolute; top: 14px; left: 24px; right: 24px;
+    height: 4px; background: linear-gradient(90deg, #94B8CE, #1D4E6E, #2A85A8);
+    border-radius: 999px; z-index: 0;
+  }
+  .tl-node, .sc-node {
+    position: relative; z-index: 1; flex: 1; min-width: 92px;
+    text-align: center; padding: 0 4px;
+  }
+  .tl-dot, .sc-dot {
+    width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 6px;
+    background: #fff; border: 3.5px solid #7BA3BC;
+  }
+  .tl-node.active .tl-dot {
+    background: var(--primary); border-color: #6EE7B7; transform: scale(1.22);
+    box-shadow: 0 0 0 4px rgba(29, 78, 110, 0.16);
+  }
+  .sc-node.tone-ok .sc-dot { background: var(--ok); border-color: #A8DFC4; transform: scale(1.15); }
+  .sc-node.tone-err .sc-dot { background: var(--err); border-color: #F5C6C2; transform: scale(1.15); }
+  .sc-node.tone-mid .sc-dot { background: #D49B2A; border-color: #F5D793; transform: scale(1.15); }
+  .tl-lbl, .sc-lbl { font-size: 0.82rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+  .tl-node.active .tl-lbl { color: #0F354D; }
+  .tl-sub, .sc-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+  /* Non-Tense Clean Cards (NO TABLES!) */
+  .g-card-point {
+    background: #FFFFFF; border: 1.5px solid #D9E6F0; border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 11px 13px; margin-bottom: 10px; font-size: 0.9rem;
+  }
+  .gp-head { font-weight: 800; color: var(--primary); margin-bottom: 4px; font-size: 0.93rem; }
+  .gp-pat { font-size: 0.87rem; color: var(--text); margin-bottom: 6px; background: #F5F9FC; padding: 6px 9px; border-radius: 8px; }
+  .gp-list { margin: 0; padding-left: 18px; }
+  .gp-list li { margin: 4px 0; font-size: 0.88rem; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <h1>10. Sınıf • Theme 2: Classroom Life &amp; Learning — Dilbilgisi</h1>
+      <span>10. Sınıf İngilizce • A1 Konu Anlatımı &amp; Alıştırmalar</span>
+    </div>
+    <div class="score-pill" id="topScorePill">⭐ 0 Puan</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span>Genel İlerleme</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="grammar" role="tab" aria-selected="true">
+      <span class="ico">📘</span><span>Konu Anlatımı</span>
+    </button>
+    <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+      <span class="ico">📝</span><span>Alıştırmalar (12)</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: DETAILED INTERACTIVE GRAMMAR ACCORDION -->
+      <section id="panel-grammar" class="panel active">
+    <div class="card" style="padding-bottom:10px;">
+      <h2 class="section-title">Detaylı ve Akılda Kalıcı Dilbilgisi Özeti (A1)</h2>
+      <p class="section-sub">Her konu başlığına dokunarak sade Türkçe anlatımı, zaman çizelgesini / ölçeğini, yapı kurallarını ve "Bunu Unutma!" ipuçlarını incele.</p>
+    </div>
+<div class="acc-item open">
+  <button class="acc-head" type="button"><span>1. Simple Future (&#39;will&#39;) vs. &#39;Be Going to&#39; Future Tense (Gelecek Zamanlar)</span><span class="chev">▼</span></button>
+  <div class="acc-body">
+    <div class="g-block"><h4>Ne İşe Yarar?</h4><p>İngilizcede gelecekten bahsetmenin iki temel yolu vardır: Konuşma ANINDA verdiğimiz hızlı kararlar, teklifler, s&#246;zler ve kişisel tahminler i&#231;in &#39;will&#39; (&#214;rn: Bekle, sana yardım edeyim → Wait, I&#39;ll help you!); &#246;nceden PLANLADIĞIMIZ işler ve g&#246;zle g&#246;r&#252;l&#252;r bir KANITA dayanan tahminler i&#231;in ise &#39;am / is / are + going to&#39; (&#214;rn: Ekran yanıp s&#246;n&#252;yor, kapanacak → It&#39;s going to shut down!) kullanırız.</p></div>
+    <div class="viz-box"><div class="viz-title">⏱️ Zaman Çizelgesi</div><div class="timeline">
+      <div class="tl-node active"><div class="tl-dot"></div><div class="tl-lbl">Şimdi (Anlık Karar)</div><div class="tl-sub">will + Fiil (I&#39;ll help you!)</div></div>
+      <div class="tl-node active"><div class="tl-dot"></div><div class="tl-lbl">&#214;nceden Plan / Kanıt</div><div class="tl-sub">am/is/are going to + Fiil</div></div>
+      <div class="tl-node"><div class="tl-dot"></div><div class="tl-lbl">Zaman İpu&#231;ları</div><div class="tl-sub">tomorrow, next week, in 2035</div></div>
+      <div class="tl-node"><div class="tl-dot"></div><div class="tl-lbl">Gelecek</div><div class="tl-sub">Planlı veya Tahmini Olay</div></div>
+    </div></div>
+    <p class="tbl-hint">↔ Mobilde tablonun tamamını görmek için sağa kaydırabilirsin.</p>
+    <div class="tbl-wrap"><table class="g-table"><thead><tr><th>Cümle Türü</th><th>Özneler</th><th>Kalıp / Ek</th><th>İngilizce Örnek</th><th>Türkçe Karşılığı</th></tr></thead><tbody>
+      <tr><td>WILL<br>Olumlu (+)</td><td>T&#252;m &#214;zneler<br>(I, You, He, She, It, We, They)</td><td>will (&#39;ll) + Fiil (yalın)</td><td>I will help you right now.<br>We will share our results.</td><td>Sana hemen yardım edeceğim.<br>Sonu&#231;larımızı paylaşacağız.</td></tr>
+      <tr><td>WILL<br>Olumsuz (-)</td><td>T&#252;m &#214;zneler</td><td>won&#39;t (will not) + Fiil</td><td>She won&#39;t delete the file.<br>I won&#39;t forget my password.</td><td>O dosyayı silmeyecek.<br>Şifremi unutmayacağım.</td></tr>
+      <tr><td>WILL<br>Soru (?)</td><td>T&#252;m &#214;zneler</td><td>Will + &#214;zne + Fiil?</td><td>Will you record a video?<br>Will AI help us tomorrow?</td><td>Video &#231;ekecek misin?<br>Yarın yapay zek&#226; bize yardım edecek mi?</td></tr>
+      <tr><td>BE GOING TO<br>Olumlu (+)</td><td>I<br>He, She, It<br>You, We, They</td><td>am going to + Fiil<br>is going to + Fiil<br>are going to + Fiil</td><td>I am going to print a worksheet.<br>It is going to shut down.<br>We are going to make a mind map.</td><td>&#199;alışma kağıdı yazdıracağım.<br>Kapanacak (kanıt var).<br>Zihin haritası yapacağız (plan).</td></tr>
+      <tr><td>BE GOING TO<br>Olumsuz (-)</td><td>I / He-She-It / You-We-They</td><td>am not / isn&#39;t / aren&#39;t + going to + Fiil</td><td>He isn&#39;t going to buy a new PC.<br>We aren&#39;t going to skip class.</td><td>O yeni PC almayacak.<br>Dersi asmayacağız.</td></tr>
+      <tr><td>BE GOING TO<br>Soru (?)</td><td>I / He-She-It / You-We-They</td><td>Am / Is / Are + &#214;zne + going to + Fiil?</td><td>Are you going to upload it today?<br>Is she going to join the debate?</td><td>Bug&#252;n y&#252;kleyecek misin?<br>O m&#252;nazaraya katılacak mı?</td></tr>
+      <tr class="row-short"><td>Kısa Cevaplar</td><td>WILL<br>BE GOING TO</td><td>Yes, I will. / No, I won&#39;t.<br>Yes, I am. / No, I&#39;m not.</td><td>Will you help? — Yes, I will.<br>Are you going to log in? — Yes, I am.</td><td>Yardım edecek misin? — Evet.<br>Giriş yapacak mısın? — Evet.</td></tr>
+    </tbody></table></div>
+    <div class="g-tip"><h4>💡 Bunu Unutma!</h4><p>&#39;will&#39; ve &#39;be going to&#39; yapılarından sonra fiile ASLA -ing, -s veya -ed eklenmez! Her zaman yalın fiil gelir (will try ✅, will trying ❌).</p></div>
+    <div class="g-warn"><h4>⚠️ Dikkat! (Sık Yapılan Hatalar)</h4>
+      <p><span class="bad">❌ Yanlış:</span> In the future, I will trying to use technology.<br><span class="good">✅ Doğru:</span> In the future, I will try to use technology. (&#39;will&#39; sonrası yalın fiil!)</p>
+      <p><span class="bad">❌ Yanlış:</span> Look at the flashing screen! It will shutting down.<br><span class="good">✅ Doğru:</span> Look at the flashing screen! It is going to shut down. (G&#246;zle g&#246;r&#252;l&#252;r kanıt = be going to!)</p>
+    </div>
+    <button class="btn btn-ok-outline btn-full g-done-btn" data-gid="g1">✅ Bu Konuyu Anladım</button>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-head" type="button"><span>2. Tavsiye, Zorunluluk ve Yasak: should / ought to • must / have to • mustn&#39;t</span><span class="chev">▼</span></button>
+  <div class="acc-body">
+    <div class="g-block"><h4>Ne İşe Yarar?</h4><p>Sınıf kurallarını, &#246;dev teslim tarihlerini, arkadaş tavsiyelerini ve kesin yasakları anlatmak i&#231;in bu yardımcı fiilleri (modals) kullanırız. G&#252;&#231; sırası &#231;ok nettir: &#39;should / ought to&#39; nazik tavsiye (...sen iyi olur), &#39;must / have to&#39; zorunluluk (...zorundasın), &#39;mustn&#39;t&#39; ise KESİN YASAK (asla yapmamalısın) demektir!</p></div>
+    <div class="viz-box"><div class="viz-title">🚦 Kural ve Tavsiye G&#252;&#231; &#214;l&#231;eği</div><div class="scale-line">
+      <div class="sc-node tone-ok"><div class="sc-dot"></div><div class="sc-lbl">should / ought to</div><div class="sc-sub">tavsiye (...sen iyi olur)</div></div>
+      <div class="sc-node tone-mid"><div class="sc-dot"></div><div class="sc-lbl">must / have to</div><div class="sc-sub">zorunluluk (zorunda)</div></div>
+      <div class="sc-node tone-err"><div class="sc-dot"></div><div class="sc-lbl">mustn&#39;t</div><div class="sc-sub">kesin yasak (yasak!)</div></div>
+    </div></div>
+    <div class="g-card-point">
+      <div class="gp-head">1. should &amp; ought to (Tavsiye / &#214;neri — &#39;...malı / ...sen iyi olur&#39;)</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> &#214;zne + should + Fiil (yalın)   |   &#214;zne + ought to + Fiil (yalın)</div>
+      <ul class="gp-list">
+        <li>Students should study regularly for exams. (&#214;ğrenciler sınavlara d&#252;zenli &#231;alışmalı.)</li>
+        <li>You ought to take notes during the lesson. (Ders sırasında not alsan iyi olur.)</li>
+      </ul>
+    </div>
+    <div class="g-card-point">
+      <div class="gp-head">2. must &amp; have to (Zorunluluk — &#39;zorunda / mutlaka ...malı&#39;)</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> &#214;zne + must + Fiil (yalın)   |   &#214;zne + have to / has to + Fiil (yalın)</div>
+      <ul class="gp-list">
+        <li>Students must follow the school rules. (&#214;ğrenciler okul kurallarına uymalıdır.)</li>
+        <li>We have to upload our homework by 5 p.m. (&#214;devimizi saat 5&#39;e kadar y&#252;klemek zorundayız.)</li>
+      </ul>
+    </div>
+    <div class="g-card-point">
+      <div class="gp-head">3. mustn&#39;t (Kesin Yasak — &#39;ASLA yapmamalısın!&#39;)</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> &#214;zne + mustn&#39;t (must not) + Fiil (yalın)</div>
+      <ul class="gp-list">
+        <li>You mustn&#39;t share your password with anyone. (Şifreni kimseyle paylaşmamalısın!)</li>
+        <li>You mustn&#39;t delete your friends&#39; files. (Arkadaşlarının dosyalarını asla silmemelisin!)</li>
+      </ul>
+    </div>
+    <div class="g-tip"><h4>💡 Bunu Unutma!</h4><p>&#39;must&#39; ve &#39;should&#39; kelimelerinden sonra ASLA &#39;to&#39; gelmez! (&#39;must to listen&#39; ❌ → &#39;must listen&#39; ✅). Sadece &#39;ought to&#39; ve &#39;have to&#39; kalıplarında &#39;to&#39; vardır!</p></div>
+    <div class="g-warn"><h4>⚠️ Dikkat! (Sık Yapılan Hatalar)</h4>
+      <p><span class="bad">❌ Yanlış:</span> I must to listen to my teacher carefully.<br><span class="good">✅ Doğru:</span> I must listen to my teacher carefully. (&#39;must&#39; sonrası &#39;to&#39; yok!)</p>
+      <p><span class="bad">❌ Yanlış:</span> Students shoulds use mind maps for English.<br><span class="good">✅ Doğru:</span> Students should use mind maps for English. (Modal fiiller -s eki almaz!)</p>
+    </div>
+    <button class="btn btn-ok-outline btn-full g-done-btn" data-gid="g2">✅ Bu Konuyu Anladım</button>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-head" type="button"><span>3. Kibar Rica, İzin ve Olasılık: can &amp; might</span><span class="chev">▼</span></button>
+  <div class="acc-body">
+    <div class="g-block"><h4>Ne İşe Yarar?</h4><p>Sınıfta &#246;ğretmenden izin isterken, arkadaşımızdan kibar bir ricada bulunurken veya bir teknoloji sorununun olasılığından (&#39;belki olur / olmayabilir&#39;) bahsederken &#39;can&#39; ve &#39;might&#39; kullanırız. &#39;might&#39;, &#39;can&#39;e g&#246;re daha kibar/resm&#238; bir ricadır ve olasılıkta &#39;belki / d&#252;ş&#252;k ihtimal&#39; anlamı verir.</p></div>
+    <div class="viz-box"><div class="viz-title">🤝 İzin, Kibar Rica ve Olasılık &#214;l&#231;eği</div><div class="scale-line">
+      <div class="sc-node tone-ok"><div class="sc-dot"></div><div class="sc-lbl">Can I ...?</div><div class="sc-sub">izin / kibar rica (g&#252;nl&#252;k)</div></div>
+      <div class="sc-node tone-mid"><div class="sc-dot"></div><div class="sc-lbl">Might I / you ...?</div><div class="sc-sub">&#231;ok kibar / resm&#238; rica</div></div>
+      <div class="sc-node tone-mid"><div class="sc-dot"></div><div class="sc-lbl">might / might not</div><div class="sc-sub">olasılık (belki / ...ebilir)</div></div>
+    </div></div>
+    <div class="g-card-point">
+      <div class="gp-head">1. can (İzin, Kibar Rica ve İmk&#226;n)</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> Can I / you + Fiil (yalın)?   |   &#214;zne + can + Fiil (yalın)</div>
+      <ul class="gp-list">
+        <li>Can I switch on the computer? (Bilgisayarı a&#231;abilir miyim? — İzin)</li>
+        <li>Can you help me with this file? (Bu dosyada bana yardım edebilir misin? — Rica)</li>
+        <li>Students can practise English on Diyalekt. (&#214;ğrenciler Diyalekt&#39;te pratik yapabilir. — İmk&#226;n)</li>
+      </ul>
+    </div>
+    <div class="g-card-point">
+      <div class="gp-head">2. might (Resm&#238; Rica ve Olasılık — &#39;belki / olabilir&#39;)</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> Might I / you + Fiil (yalın)?   |   &#214;zne + might (not) + Fiil (yalın)</div>
+      <ul class="gp-list">
+        <li>Might I borrow your microphone, Mary? (Mikrofonunu &#246;d&#252;n&#231; alabilir miyim, Mary? — &#199;ok kibar)</li>
+        <li>The tablet might run out of battery. (Tabletin şarjı bitebilir. — Olasılık)</li>
+        <li>The connection might not be stable. (İnternet bağlantısı kararlı olmayabilir.)</li>
+      </ul>
+    </div>
+    <div class="g-tip"><h4>💡 Bunu Unutma!</h4><p>&#39;can&#39; ve &#39;might&#39; t&#252;m &#246;znelerde aynıdır; he/she/it&#39;te fiile -s eklenmez! (&#39;I can sees&#39; ❌ → &#39;I can see&#39; ✅).</p></div>
+    <div class="g-warn"><h4>⚠️ Dikkat! (Sık Yapılan Hatalar)</h4>
+      <p><span class="bad">❌ Yanlış:</span> I can sees the words when I close my eyes.<br><span class="good">✅ Doğru:</span> I can see the words when I close my eyes. (&#39;can&#39; sonrası yalın fiil!)</p>
+      <p><span class="bad">❌ Yanlış:</span> It might to rain during the school trip.<br><span class="good">✅ Doğru:</span> It might rain during the school trip. (&#39;might&#39; sonrası &#39;to&#39; gelmez!)</p>
+    </div>
+    <button class="btn btn-ok-outline btn-full g-done-btn" data-gid="g3">✅ Bu Konuyu Anladım</button>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-head" type="button"><span>4. Question Tags with &#39;will&#39; &amp; &#39;should&#39; (Gelecek ve Tavsiye Eklenti Soruları)</span><span class="chev">▼</span></button>
+  <div class="acc-body">
+    <div class="g-block"><h4>Ne İşe Yarar?</h4><p>1. Temada &#246;ğrendiğimiz &#39;... değil mi?&#39; eklenti sorularını şimdi &#39;will&#39; ve &#39;should&#39; c&#252;mleleriyle kullanıyoruz. Kural yine aynı: C&#252;mle olumlu (+) ise sonu olumsuz (-), c&#252;mle olumsuz (-) ise sonu olumlu (+) olur!</p></div>
+    <div class="viz-box"><div class="viz-title">⚖️ will &amp; should Question Tag Dengesi</div><div class="scale-line">
+      <div class="sc-node tone-ok"><div class="sc-dot"></div><div class="sc-lbl">will (+)</div><div class="sc-sub">→ won&#39;t + zamir?</div></div>
+      <div class="sc-node tone-err"><div class="sc-dot"></div><div class="sc-lbl">won&#39;t (-)</div><div class="sc-sub">→ will + zamir?</div></div>
+      <div class="sc-node tone-ok"><div class="sc-dot"></div><div class="sc-lbl">should (+)</div><div class="sc-sub">→ shouldn&#39;t + zamir?</div></div>
+      <div class="sc-node tone-err"><div class="sc-dot"></div><div class="sc-lbl">shouldn&#39;t (-)</div><div class="sc-sub">→ should + zamir?</div></div>
+    </div></div>
+    <div class="g-card-point">
+      <div class="gp-head">1. &#39;will / won&#39;t&#39; ile Question Tags</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> ... will ..., won&#39;t + zamir?   |   ... won&#39;t ..., will + zamir?</div>
+      <ul class="gp-list">
+        <li>You will save your file there, won&#39;t you? (Dosyanı oraya kaydedeceksin, değil mi?)</li>
+        <li>Students will log in for group work, won&#39;t they? (&#214;ğrenciler grup &#231;alışması i&#231;in giriş yapacak, değil mi?)</li>
+        <li>She won&#39;t delete the notes, will she? (Notları silmeyecek, değil mi?)</li>
+      </ul>
+    </div>
+    <div class="g-card-point">
+      <div class="gp-head">2. &#39;should / shouldn&#39;t&#39; ile Question Tags</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> ... should ..., shouldn&#39;t + zamir?   |   ... shouldn&#39;t ..., should + zamir?</div>
+      <ul class="gp-list">
+        <li>We should collaborate on projects, shouldn&#39;t we? (Projelerde iş birliği yapmalıyız, değil mi?)</li>
+        <li>You shouldn&#39;t sleep in before school, should you? (Okul &#246;ncesi uyuyakalmamalısın, değil mi?)</li>
+      </ul>
+    </div>
+    <div class="g-tip"><h4>💡 Bunu Unutma!</h4><p>&#39;will not&#39; kısaltmasının &#39;won&#39;t&#39; olduğunu unutma! Bu y&#252;zden &#39;will&#39; i&#231;eren olumlu c&#252;mlenin eki &#39;willn&#39;t&#39; değil, her zaman &#39;won&#39;t&#39; olur!</p></div>
+    <div class="g-warn"><h4>⚠️ Dikkat! (Sık Yapılan Hatalar)</h4>
+      <p><span class="bad">❌ Yanlış:</span> You will upload the video tonight, willn&#39;t you?<br><span class="good">✅ Doğru:</span> You will upload the video tonight, won&#39;t you? (&#39;will&#39; olumsuzu = won&#39;t!)</p>
+      <p><span class="bad">❌ Yanlış:</span> We should take good notes, should we?<br><span class="good">✅ Doğru:</span> We should take good notes, shouldn&#39;t we? (Olumlu c&#252;mleye olumsuz tag!)</p>
+    </div>
+    <button class="btn btn-ok-outline btn-full g-done-btn" data-gid="g4">✅ Bu Konuyu Anladım</button>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-head" type="button"><span>5. Reflexive Pronouns (D&#246;n&#252;şl&#252; Zamirler — &#39;kendim, kendin, kendi...&#39;)</span><span class="chev">▼</span></button>
+  <div class="acc-body">
+    <div class="g-block"><h4>Ne İşe Yarar?</h4><p>Bir işi yapan kişi (&#246;zne) ile işten etkilenen kişi (nesne) AYNI kişi olduğunda veya bir işi &#39;kimsenin yardımı olmadan tek başına&#39; yaptığımızı vurgulamak istediğimizde d&#246;n&#252;şl&#252; zamirleri kullanırız. Tekiller &#39;-self&#39;, &#231;oğullar &#39;-selves&#39; ile biter!</p></div>
+    <div class="g-card-point">
+      <div class="gp-head">1. Tekil D&#246;n&#252;şl&#252; Zamirler (-self) — T&#252;rk&#231;e Anlamlarıyla</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> I → myself | you → yourself | he → himself | she → herself | it → itself</div>
+      <ul class="gp-list">
+        <li>myself (kendim): I will draw the mind map myself. (Zihin haritasını kendim &#231;izeceğim.)</li>
+        <li>yourself (kendin): Can you introduce yourself? (Kendini tanıtabilir misin?)</li>
+        <li>himself (kendisi - erkek): Omar fixed the PC cable himself. (Omar kabloyu kendi tamir etti.)</li>
+        <li>herself (kendisi - kadın): Mei checked her quiz herself. (Mei sınavını kendi kontrol etti.)</li>
+        <li>itself (kendisi - cansız): The microphone turns off by itself. (Mikrofon kendi kendine kapanıyor.)</li>
+      </ul>
+    </div>
+    <div class="g-card-point">
+      <div class="gp-head">2. &#199;oğul D&#246;n&#252;şl&#252; Zamirler (-selves) — T&#252;rk&#231;e Anlamlarıyla</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> we → ourselves | you (siz) → yourselves | they → themselves</div>
+      <ul class="gp-list">
+        <li>ourselves (kendimiz): We prepared the presentation ourselves. (Sunumu kendimiz hazırladık.)</li>
+        <li>yourselves (kendiniz): Congratulate yourselves on your effort! (&#199;abanız i&#231;in kendinizi tebrik edin!)</li>
+        <li>themselves (kendileri): Students taught themselves the AI tool. (&#214;ğrenciler yapay zek&#226; aracını kendileri &#246;ğrendi.)</li>
+      </ul>
+    </div>
+    <div class="g-tip"><h4>💡 Bunu Unutma!</h4><p>&#199;oğul &#246;znelerde (we, you-siz, they) sonu mutlaka &#39;-selves&#39; olur! Başına &#39;by&#39; gelirse &#39;tek başına / kendi kendine&#39; anlamı katar (by myself = tek başıma).</p></div>
+    <div class="g-warn"><h4>⚠️ Dikkat! (Sık Yapılan Hatalar)</h4>
+      <p><span class="bad">❌ Yanlış:</span> The students finished the project themself.<br><span class="good">✅ Doğru:</span> The students finished the project themselves. (&#39;they&#39; &#231;oğuldur → themselves!)</p>
+      <p><span class="bad">❌ Yanlış:</span> He fixed the computer by hisself.<br><span class="good">✅ Doğru:</span> He fixed the computer by himself. (&#39;hisself&#39; diye bir kelime yoktur → himself!)</p>
+    </div>
+    <button class="btn btn-ok-outline btn-full g-done-btn" data-gid="g5">✅ Bu Konuyu Anladım</button>
+  </div>
+</div>
+<div class="acc-item">
+  <button class="acc-head" type="button"><span>6. Possessive Pronouns &amp; Possessive &#39;s (İyelik Zamirleri: mine, yours... ve &#39;s)</span><span class="chev">▼</span></button>
+  <div class="acc-body">
+    <div class="g-block"><h4>Ne İşe Yarar?</h4><p>Bir bilgisayarın, defterin veya fikrin KİME AİT olduğunu g&#246;sterirken iki pratik yapı kullanırız: İsimden sonra &#39;s (Tim&#39;s desk = Tim&#39;in sırası) ve aynı ismi tekrar etmemek i&#231;in iyelik zamirleri (mine = benimki, yours = seninki, ours = bizimki).</p></div>
+    <div class="g-card-point">
+      <div class="gp-head">1. Possessive &#39;s (Kimin? — İsim + &#39;s)</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> Tekil isim + &#39;s (teacher&#39;s)   |   &#199;oğul -s ile biten isim + &#39; (friends&#39;)</div>
+      <ul class="gp-list">
+        <li>The teacher&#39;s instructions are clear. (&#214;ğretmenin y&#246;nergeleri a&#231;ık.)</li>
+        <li>It is Tim&#39;s desk, not mine. (O Tim&#39;in sırası, benimki değil.)</li>
+        <li>Don&#39;t delete your friends&#39; files! (Arkadaşlarının dosyalarını silme! — &#231;oğul)</li>
+      </ul>
+    </div>
+    <div class="g-card-point">
+      <div class="gp-head">2. Possessive Pronouns (İyelik Zamirleri — Arkasına İSİM GELMEZ!)</div>
+      <div class="gp-pat"><strong>Kalıp:</strong> my laptop → mine (benimki) | your → yours (seninki) | his → his (onunki-E) | her → hers (onunki-K) | our → ours (bizimki) | their → theirs (onlarınki)</div>
+      <ul class="gp-list">
+        <li>That laptop is mine, and this one is yours. (Şu laptop benimki, bu da seninki.)</li>
+        <li>This desk is ours; let&#39;s find yours. (Bu sıra bizimki; hadi seninkini bulalım.)</li>
+        <li>Is that science project theirs? (Şu fen projesi onlarınki mi?)</li>
+      </ul>
+    </div>
+    <div class="g-tip"><h4>💡 Bunu Unutma!</h4><p>Altın ayrım: &#39;my / your / our / their&#39; kelimelerinden sonra MUTLAKA bir İSİM gelir (my problem ✅). &#39;mine / yours / ours / theirs&#39; kelimelerinden sonra ASLA isim gelmez (What is mine problem? ❌ → What is my problem? ✅)!</p></div>
+    <div class="g-warn"><h4>⚠️ Dikkat! (Sık Yapılan Hatalar)</h4>
+      <p><span class="bad">❌ Yanlış:</span> What is mine problem in English class?<br><span class="good">✅ Doğru:</span> What is my problem in English class? (İsim varsa &#39;my&#39;, isim yoksa &#39;mine&#39;!)</p>
+      <p><span class="bad">❌ Yanlış:</span> This tablet is your, not my.<br><span class="good">✅ Doğru:</span> This tablet is yours, not mine. (C&#252;mle sonunda isim yoksa &#39;yours / mine&#39;!)</p>
+    </div>
+    <button class="btn btn-ok-outline btn-full g-done-btn" data-gid="g6">✅ Bu Konuyu Anladım</button>
+  </div>
+</div>
+
+    <button class="btn btn-primary btn-full" id="goToQuizBtn" style="margin-top:4px;">📝 Dilbilgisi Alıştırmalarına Geç ➡</button>
+  </section>
+
+  <!-- TAB 2: GRAMMAR EXERCISES (12 MIXED QUESTIONS) -->
+  <section id="panel-quiz" class="panel">
+    <div class="card">
+      <div id="quizPlayArea">
+        <div class="quiz-meta">
+          <span class="q-type-tag" id="qTypeTag">Çoktan Seçmeli</span>
+          <span id="qCounter">Soru 1 / 12</span>
+        </div>
+        <div class="q-bar"><div class="q-bar-fill" id="qBarFill"></div></div>
+        <p class="q-prompt" id="qPrompt"></p>
+        <div id="qOptions"></div>
+        <div class="feedback-box" id="qFeedback"></div>
+        <button class="btn btn-primary btn-full" id="qNextBtn" style="margin-top:14px;display:none;">Sonraki Soru ➡</button>
+      </div>
+
+      <div id="quizResultArea" class="result-box" style="display:none;">
+        <div style="font-size:2.4rem;" id="resEmoji">🎉</div>
+        <h2 class="section-title" style="font-size:1.3rem;">Dilbilgisi Testi Tamamlandı!</h2>
+        <div class="result-score" id="resScore">0 / 12</div>
+        <div class="result-pct" id="resPct">%0 Başarı</div>
+        <p class="section-sub" id="resMsg"></p>
+        <ul class="review-list" id="resReview"></ul>
+        <button class="btn btn-primary btn-full" id="quizRetryBtn">🔄 Tekrar Dene</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // === 12 GRAMMAR QUESTIONS (4 MC + 4 Fill-in-Blank + 4 True/False) ===
+  const QUIZ_QUESTIONS = [
+    { type: "Gelecek Zaman", prompt: "Wait! Your laptop isn't working. I ___ help you check the cable right now.", options: ["am going to", "will", "mustn't", "ought to"], answer: 1, exp: "Konuşma anında verilen hızlı yardım teklifi için 'will' kullanılır." },
+    { type: "Gelecek Zaman", prompt: "Look at the flashing screen! The computer ___ shut down!", options: ["will", "won't", "is going to", "should"], answer: 2, exp: "Gözle görülür kanıta (ekranın yanıp sönmesi) dayalı tahmin → 'is going to'." },
+    { type: "Gelecek Zaman", prompt: "Robert and Mary ___ do the Potato Battery project next weekend. (Önceden planlanmış)", options: ["are going to", "will", "might not", "mustn't"], answer: 0, exp: "Önceden kararlaştırılmış plan için 'are going to' kullanılır." },
+    { type: "Zorunluluk & Yasak", prompt: "You ___ share your school account password with anyone!", options: ["should", "have to", "mustn't", "can"], answer: 2, exp: "Kesin yasak ('asla yapmamalısın') → 'mustn't'." },
+    { type: "Tavsiye", prompt: "You ___ take colourful notes; it will help you remember the words.", options: ["mustn't", "ought to", "won't", "can't"], answer: 1, exp: "'ought to' (should gibi) tavsiye ve öneri verir." },
+    { type: "Hata Düzeltme", prompt: "Hangi cümle dilbilgisi açısından DOĞRUDUR?", options: ["I must to listen to my teacher.", "I can sees the words clearly.", "In the future, I will try AI tools.", "She shoulds upload the file."], answer: 2, exp: "Modal fiillerden (must, can, will, should) sonra 'to' veya '-s' gelmez; yalın fiil kullanılır." },
+    { type: "Kibar Rica & Olasılık", prompt: "The Wi-Fi signal is weak, so the laptop ___ connect to the server.", options: ["might not", "must", "have to", "am going to"], answer: 0, exp: "Belirsizlik / düşük olasılık ('bağlanmayabilir') → 'might not'." },
+    { type: "Question Tags", prompt: "You will save your presentation in the folder, ___?", options: ["will you", "willn't you", "won't you", "don't you"], answer: 2, exp: "Cümle olumlu 'will' → tag olumsuz 'won't you?' olur." },
+    { type: "Question Tags", prompt: "We should always collaborate on group tasks, ___?", options: ["should we", "shouldn't we", "won't we", "aren't we"], answer: 1, exp: "Cümle olumlu 'should' → tag olumsuz 'shouldn't we?' olur." },
+    { type: "Dönüşlü Zamir", prompt: "The students taught ___ how to use the new AI tool.", options: ["themself", "ourselves", "themselves", "himself"], answer: 2, exp: "'The students' (they) çoğul öznesinin dönüşlü zamiri 'themselves'dir." },
+    { type: "Dönüşlü Zamir", prompt: "The microphone sometimes turns off by ___.", options: ["myself", "itself", "herself", "yourselves"], answer: 1, exp: "Cansız tekil özne (the microphone = it) → 'itself'." },
+    { type: "İyelik Zamiri & 's", prompt: "This is ___ desk, and that laptop on the table is ___.", options: ["Tim's / mine", "Tims / my", "Tim's / my", "Tim / myself"], answer: 0, exp: "Sahiplik için 'Tim's desk', isim olmadan 'benimki' demek için 'mine' kullanılır." }
+  ];
+
+  const state = {
+    grammarDone: new Set(),
+    quizAnswered: 0,
+    quizScore: 0
+  };
+
+  function updateGlobalProgress() {
+    const grPart = (state.grammarDone.size / 6) * 35;
+    const qzPart = (state.quizAnswered / QUIZ_QUESTIONS.length) * 65;
+    const pct = Math.round(grPart + qzPart);
+    const pts = (state.grammarDone.size * 10) + (state.quizScore * 5);
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressPct").textContent = pct + "%";
+    document.getElementById("topScorePill").textContent = "⭐ " + pts + " Puan";
+  }
+
+  // Tabs
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  function switchTab(target) {
+    tabBtns.forEach(b => {
+      const isAct = b.dataset.tab === target;
+      b.classList.toggle("active", isAct);
+      b.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+    document.querySelectorAll(".panel").forEach(p => {
+      p.classList.toggle("active", p.id === "panel-" + target);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+  document.getElementById("goToQuizBtn").addEventListener("click", () => switchTab("quiz"));
+
+  // Accordion
+  document.querySelectorAll(".acc-head").forEach(head => {
+    head.addEventListener("click", () => head.parentElement.classList.toggle("open"));
+  });
+  document.querySelectorAll(".g-done-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const gid = btn.dataset.gid;
+      if (state.grammarDone.has(gid)) {
+        state.grammarDone.delete(gid);
+        btn.className = "btn btn-ok-outline btn-full g-done-btn";
+        btn.textContent = "✅ Bu Konuyu Anladım";
+      } else {
+        state.grammarDone.add(gid);
+        btn.className = "btn btn-ok btn-full g-done-btn";
+        btn.textContent = "🎉 Tamamlandı!";
+      }
+      updateGlobalProgress();
+    });
+  });
+
+  // Quiz
+  let qIdx = 0, qCorrect = 0, qLocked = false, qHistory = [];
+  function startQuiz() {
+    qIdx = 0; qCorrect = 0; qLocked = false; qHistory = [];
+    state.quizAnswered = 0; state.quizScore = 0;
+    document.getElementById("quizPlayArea").style.display = "block";
+    document.getElementById("quizResultArea").style.display = "none";
+    updateGlobalProgress();
+    renderQuestion();
+  }
+  function renderQuestion() {
+    qLocked = false;
+    const q = QUIZ_QUESTIONS[qIdx];
+    document.getElementById("qTypeTag").textContent = q.type;
+    document.getElementById("qCounter").textContent = "Soru " + (qIdx + 1) + " / " + QUIZ_QUESTIONS.length;
+    document.getElementById("qBarFill").style.width = ((qIdx / QUIZ_QUESTIONS.length) * 100) + "%";
+    const promptEl = document.getElementById("qPrompt");
+    if (q.prompt.indexOf("[BLANK]") !== -1) {
+      promptEl.innerHTML = q.prompt.replace("[BLANK]", '<span class="q-blank" id="blankSlot">_______</span>');
+    } else { promptEl.textContent = q.prompt; }
+    const optsEl = document.getElementById("qOptions");
+    optsEl.innerHTML = "";
+    const isGrid = q.type === "Boşluk Doldurma" || q.type === "Doğru / Yanlış";
+    optsEl.className = isGrid ? "opt-grid-2" : "opt-list";
+    const keys = ["A", "B", "C", "D"];
+    q.options.forEach((optText, i) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn"; btn.type = "button";
+      const kSpan = document.createElement("span");
+      kSpan.className = "opt-key";
+      kSpan.textContent = q.type === "Doğru / Yanlış" ? (i === 0 ? "T" : "F") : keys[i];
+      const tSpan = document.createElement("span");
+      tSpan.textContent = optText;
+      btn.appendChild(kSpan); btn.appendChild(tSpan);
+      btn.addEventListener("click", () => answerQuestion(i, btn));
+      optsEl.appendChild(btn);
+    });
+    const fb = document.getElementById("qFeedback");
+    fb.className = "feedback-box"; fb.innerHTML = "";
+    document.getElementById("qNextBtn").style.display = "none";
+  }
+  function answerQuestion(chosenIdx, chosenBtn) {
+    if (qLocked) return;
+    qLocked = true;
+    const q = QUIZ_QUESTIONS[qIdx];
+    const allBtns = document.querySelectorAll("#qOptions .opt-btn");
+    allBtns.forEach(b => b.disabled = true);
+    const blankSlot = document.getElementById("blankSlot");
+    if (blankSlot) blankSlot.textContent = q.options[q.answer];
+    const isOk = chosenIdx === q.answer;
+    const fb = document.getElementById("qFeedback");
+    if (isOk) {
+      qCorrect++;
+      chosenBtn.classList.add("correct");
+      fb.className = "feedback-box show ok";
+      fb.innerHTML = "✅ Doğru! Kuralı harika uyguladın.<span class='fb-exp'>" + q.exp + "</span>";
+    } else {
+      chosenBtn.classList.add("wrong");
+      allBtns[q.answer].classList.add("correct");
+      fb.className = "feedback-box show err";
+      fb.innerHTML = "❌ Yanlış! Doğru cevap: <strong>" + q.options[q.answer] + "</strong><span class='fb-exp'>" + q.exp + "</span>";
+    }
+    qHistory.push({ prompt: q.prompt.replace("[BLANK]", "____"), ok: isOk, correct: q.options[q.answer], exp: q.exp });
+    state.quizAnswered = qIdx + 1;
+    state.quizScore = qCorrect;
+    updateGlobalProgress();
+    const nextBtn = document.getElementById("qNextBtn");
+    nextBtn.textContent = (qIdx === QUIZ_QUESTIONS.length - 1) ? "Sonuçları Gör 🏁" : "Sonraki Soru ➡";
+    nextBtn.style.display = "inline-flex";
+  }
+  document.getElementById("qNextBtn").addEventListener("click", () => {
+    if (qIdx < QUIZ_QUESTIONS.length - 1) { qIdx++; renderQuestion(); }
+    else { showQuizResults(); }
+  });
+  function showQuizResults() {
+    document.getElementById("quizPlayArea").style.display = "none";
+    document.getElementById("quizResultArea").style.display = "block";
+    document.getElementById("qBarFill").style.width = "100%";
+    const total = QUIZ_QUESTIONS.length;
+    const pct = Math.round((qCorrect / total) * 100);
+    document.getElementById("resScore").textContent = qCorrect + " / " + total;
+    document.getElementById("resPct").textContent = "%" + pct + " Başarı • " + pct + " Puan";
+    let emoji = "🎉", msg = "Mükemmel! 10. Sınıf Theme 2 dilbilgisi kurallarını çok iyi kavramışsın.";
+    if (pct < 50) { emoji = "💪"; msg = "İyi bir başlangıç! Konu Anlatımı sekmesindeki tablo ve 'Bunu Unutma!' ipuçlarına göz atıp tekrar dene."; }
+    else if (pct < 80) { emoji = "👏"; msg = "Çok iyi gidiyorsun! Aşağıdaki hatalı sorulara göz atarak %100'e ulaşabilirsin."; }
+    document.getElementById("resEmoji").textContent = emoji;
+    document.getElementById("resMsg").textContent = msg;
+    const revEl = document.getElementById("resReview");
+    revEl.innerHTML = "";
+    const wrongOnes = qHistory.filter(h => !h.ok);
+    if (!wrongOnes.length) {
+      const li = document.createElement("li");
+      li.style.background = "#E7F6EF"; li.style.borderColor = "#A8DFC4";
+      li.innerHTML = "🌟 <strong>Hiç yanlışın yok!</strong> Tüm dilbilgisi sorularını tek seferde doğru yanıtladın.";
+      revEl.appendChild(li);
+    } else {
+      wrongOnes.forEach(h => {
+        const li = document.createElement("li");
+        li.innerHTML = "<strong>Soru:</strong> " + h.prompt + "<br><span style='color:#1E7E5A;font-weight:700;'>Doğru: " + h.correct + "</span> — " + h.exp;
+        revEl.appendChild(li);
+      });
+    }
+  }
+  document.getElementById("quizRetryBtn").addEventListener("click", startQuiz);
+
+  startQuiz();
+})();
+</script>
+</body>
+</html>
